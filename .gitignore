@@ -21,3 +21,7 @@ my_約瑟宰相_終極協作版_blueprint.md
 *.7z
 
 assets/*check*.png
+
+# 本機協作規則（給 Claude Code／Codex），不公開
+AGENTS.md
+CLAUDE.md
