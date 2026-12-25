@@ -12,7 +12,7 @@
   --card-bg: #ffffff;
   --card-subtle: rgba(250, 251, 252, 0.76);
   --text-main: #202434;
-  --text-muted: #667085;
+  --text-muted: #5b6579;
   --text-inverse: #ffffff;
   --border-main: #e6eaf0;
   --primary-orange: var(--brand-orange);
@@ -6589,4 +6589,340 @@ body[data-theme="dark"] .language-switcher .language-option.active {
 
 .not-found-actions {
   justify-content: center;
+}
+
+/*
+ * Layout pass 2026-12-25 (spacing, tap targets, type size, contrast).
+ * --orange-text is for orange words on light backgrounds; icons, borders and
+ * buttons keep --brand-orange. #f28c38 on white is only 2.45:1.
+ */
+body:not([data-theme="dark"]) {
+  --orange-text: #a34a08;
+}
+
+body[data-theme="dark"] {
+  --orange-text: var(--brand-orange);
+}
+
+.eyebrow,
+.loop-card span,
+body.report-page:not([data-theme="dark"]) .nvd-demo-section .resilience-copy .eyebrow,
+body.report-page:not([data-theme="dark"]) .report-action-card .eyebrow,
+body.report-page:not([data-theme="dark"]) .report-data-card .eyebrow,
+body.report-page:not([data-theme="dark"]) .report-guide-block .eyebrow,
+body.report-page:not([data-theme="dark"]) .report-action-card__desc strong,
+body.report-page:not([data-theme="dark"]) .hub-demo-analysis-title span,
+:is(.home-page, .site-page) .mobile-language-options .language-option.active {
+  color: var(--orange-text);
+}
+
+.eyebrow {
+  font-size: 0.875rem;
+}
+
+/* Tap targets: at least 44px */
+.brand,
+.nav-links .nav-report-cta {
+  min-height: 44px;
+}
+
+.nav-links a {
+  min-width: 44px;
+  justify-content: center;
+}
+
+.nav-links {
+  gap: 18px;
+}
+
+.language-switcher .lang-btn,
+.language-switcher .brand-voice-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
+.theme-toggle,
+.mobile-nav-toggle,
+.footer-social__link,
+.back-to-top,
+.toast-close {
+  width: 44px;
+  height: 44px;
+}
+
+.footer-column ul {
+  gap: 0;
+}
+
+.footer-column h2 {
+  margin-bottom: 6px;
+}
+
+.footer-column li a {
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.footer-social {
+  margin-top: 8px;
+}
+
+.join-contact-address {
+  align-items: center;
+}
+
+.join-contact-address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Headings and cards */
+h1,
+.value-card h3,
+.loop-card h3 {
+  text-wrap: balance;
+}
+
+.hero-subtitle,
+.join-hero-note,
+.home-positioning {
+  text-wrap: pretty;
+}
+
+.home-page .home-flow-list {
+  max-width: 740px;
+}
+
+.loop-card::after,
+.dual-friction-card::after {
+  right: -34px;
+  bottom: -52px;
+  width: 110px;
+  height: 110px;
+}
+
+@media (max-width: 980px) {
+  .nav-links {
+    gap: 6px;
+  }
+
+  .nav-links a:not(.nav-report-cta) {
+    justify-content: flex-start;
+  }
+
+  .value-card,
+  .loop-card,
+  .dual-friction-card,
+  .about-focus-grid .value-card,
+  .resilience-page .value-card {
+    min-height: 0;
+  }
+}
+
+/* Mobile menu: four controls on one row, nothing cut off, readable in dark mode */
+@media (max-width: 980px) {
+  .site-header.nav-open .nav-links {
+    max-height: min(520px, calc(100vh - 96px));
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  :is(.home-page, .site-page) .mobile-language-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  body[data-theme="dark"]:is(.home-page, .site-page) .mobile-language-options .language-option.active {
+    color: var(--orange-text);
+  }
+}
+
+/* Small desktops: keep the longer English menu clear of the logo and language switch */
+@media (min-width: 981px) and (max-width: 1180px) {
+  .nav-links {
+    gap: 8px;
+    font-size: 0.875rem;
+  }
+
+  .nav-links .nav-report-cta {
+    padding: 0 12px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .language-switcher {
+    gap: 0;
+    padding: 3px;
+  }
+
+  .language-switcher .lang-btn {
+    padding: 0 7px;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 980px) {
+  .about-focus-grid,
+  .dual-friction-grid,
+  .join-paths-grid,
+  .home-page .help-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .join-paths-grid .loop-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .home-page .values-grid,
+  .home-page .loop-grid {
+    max-width: 600px;
+  }
+
+  .home-page .help-grid {
+    max-width: 700px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .join-hero-note,
+  .home-positioning {
+    max-width: min(100%, 320px);
+  }
+
+  .step-bar-container {
+    max-width: 100%;
+  }
+
+  .back-to-top {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ROAD HUB demo: readable text, full labels, aligned edges */
+.report-page .hub-demo-disclaimer,
+.report-page .nvd-demo-stage {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+body.report-page:not([data-theme="dark"]) .hub-demo-disclaimer a {
+  color: #0f766e;
+  text-decoration-color: rgba(15, 118, 110, 0.42);
+}
+
+body.report-page:not([data-theme="dark"]) .hub-demo-disclaimer a:is(:hover, :focus-visible) {
+  color: #0b4f4a;
+}
+
+body.report-page:not([data-theme="dark"]) .backend-toast span {
+  color: #0f513f;
+}
+
+.report-page .step-bar-container .demo-step-button,
+.report-page .hub-demo-controls .text-link {
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+
+.report-page .hub-demo-controls {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.report-page .hub-demo-summary,
+.report-page .score-card span,
+.report-page .score-card small,
+.report-page .hub-demo-meta span,
+.report-page .backend-toast span,
+.report-page .hub-impact-list b,
+.report-page .hub-demo-list-grid li,
+.report-page .hub-demo-list-grid li b {
+  font-size: 0.875rem;
+}
+
+.report-page .hub-demo-list-grid ul {
+  gap: 10px;
+}
+
+.report-page .hub-demo-list-grid li {
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 2px 10px;
+}
+
+.report-page .hub-demo-list-grid li span {
+  grid-column: 1 / -1;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.report-page .hub-demo-list-grid li::before {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.report-page .hub-demo-list-grid li b {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.report-page .resilience-radar-card section {
+  align-content: start;
+}
+
+.report-page .pixel-shell {
+  display: grid;
+  height: auto;
+  min-height: 666px;
+  aspect-ratio: auto;
+}
+
+.report-page .phone-topbar span,
+.report-page .phone-topbar strong,
+.report-page .roadhub-phone-photo-status,
+.report-page .phone-map-card small,
+.report-page .phone-map-card strong,
+.report-page .phone-map-card > div:last-child > span,
+.report-page .phone-status-list > span > span,
+.report-page .phone-status-list strong,
+.report-page .detection-result-card span,
+.report-page .detection-result-card strong,
+.report-page .phone-submit-hint {
+  font-size: 0.875rem;
+}
+
+.report-page .phone-submit-hint {
+  min-height: 2.9em;
+  align-content: center;
+  color: rgba(248, 250, 247, 0.82);
+}
+
+@media (min-width: 1181px) {
+  .report-page .nvd-demo-stage {
+    grid-template-columns: 310px minmax(180px, 220px) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .report-page .nvd-demo-front {
+    align-self: center;
+  }
 }
